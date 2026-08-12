@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "qucick-access-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/qucickAccess/QucickAccessWebPart.js",
+          "manifest": "./src/webparts/qucickAccess/QucickAccessWebPart.manifest.json"
+        }
+      ]
+    },
+    "my-tasks-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/myTasks/MyTasksWebPart.js",
+          "manifest": "./src/webparts/myTasks/MyTasksWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "QucickAccessWebPartStrings": "lib/webparts/qucickAccess/loc/{locale}.js",
+    "MyTasksWebPartStrings": "lib/webparts/myTasks/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,57 @@
+.myTasks {
+  padding: 16px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.taskList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.taskItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #edebe9;
+}
+
+.taskName {
+  flex: 1;
+  font-size: 14px;
+}
+
+.dueDate {
+  font-size: 12px;
+  color: #605e5c;
+  margin-right: 12px;
+}
+
+.priorityBadge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.high {
+  background: #fde7e9;
+  color: #a4262c;
+}
+
+.medium {
+  background: #fff4ce;
+  color: #986f0b;
+}
+
+.low {
+  background: #dff6dd;
+  color: #107c10;
+}

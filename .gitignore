@@ -1,0 +1,22 @@
+.vs
+bin
+obj
+
+# Resx Generated Code
+*.resx.ts
+
+# Styles Generated Code
+*.scss.ts
+
+# Logs and temp files
+*.log
+temp/
+node_modules/
+dist/
+lib/
+release/
+solution/
+*.sppkg
+.yo-rc.json
+.heft/
+lib-commonjs/
