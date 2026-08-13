@@ -49,3 +49,77 @@
   background: #dff6dd;
   color: #107c10;
 }
+
+.subTitle {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.searchBox {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.searchButton {
+  padding: 6px 14px;
+  background: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.searchButton:hover {
+  background: #005a9e;
+}
+
+.searchResultBox {
+  background: #f3f2f1;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.searchResultBox ul {
+  margin: 6px 0 0 16px;
+  padding: 0;
+}
+
+.uniqueListCard {
+  border: 1px solid #edebe9;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.uniqueListHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #fff4ce;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.warningIcon {
+  color: #986f0b;
+}
+
+.expandArrow {
+  margin-left: auto;
+  font-size: 11px;
+}
