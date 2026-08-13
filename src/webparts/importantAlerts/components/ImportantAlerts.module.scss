@@ -1,0 +1,74 @@
+.importantAlerts {
+  padding: 16px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.alertList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alertCard {
+  border-left: 4px solid #ccc;
+  background: #f9f9f9;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+.alertHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.alertTypeBadge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: #eee;
+}
+
+.alertTitle {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.alertDescription {
+  font-size: 13px;
+  color: #605e5c;
+  margin: 0;
+}
+
+.info {
+  border-left-color: #0078d4;
+}
+.info .alertTypeBadge {
+  background: #deecf9;
+  color: #0078d4;
+}
+
+.warning {
+  border-left-color: #986f0b;
+}
+.warning .alertTypeBadge {
+  background: #fff4ce;
+  color: #986f0b;
+}
+
+.critical {
+  border-left-color: #a4262c;
+}
+.critical .alertTypeBadge {
+  background: #fde7e9;
+  color: #a4262c;
+}

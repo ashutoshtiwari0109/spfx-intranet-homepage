@@ -17,11 +17,20 @@
           "manifest": "./src/webparts/myTasks/MyTasksWebPart.manifest.json"
         }
       ]
+    },
+    "important-alerts-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/importantAlerts/ImportantAlertsWebPart.js",
+          "manifest": "./src/webparts/importantAlerts/ImportantAlertsWebPart.manifest.json"
+        }
+      ]
     }
   },
   "externals": {},
   "localizedResources": {
     "QucickAccessWebPartStrings": "lib/webparts/qucickAccess/loc/{locale}.js",
-    "MyTasksWebPartStrings": "lib/webparts/myTasks/loc/{locale}.js"
+    "MyTasksWebPartStrings": "lib/webparts/myTasks/loc/{locale}.js",
+    "ImportantAlertsWebPartStrings": "lib/webparts/importantAlerts/loc/{locale}.js"
   }
 }
