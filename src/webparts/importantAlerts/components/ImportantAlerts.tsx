@@ -1,6 +1,7 @@
 import * as React from 'react';
 import styles from './ImportantAlerts.module.scss';
 import type { IImportantAlertsProps } from './IImportantAlertsProps';
+import { Icon } from '@fluentui/react/lib/Icon';
 import { spfi, SPFx } from '@pnp/sp';
 import '@pnp/sp/webs';
 import '@pnp/sp/lists';
@@ -67,22 +68,28 @@ export default class ImportantAlerts extends React.Component<IImportantAlertsPro
   private _typeClass(alertType: string): string {
     if (alertType === 'Critical') return styles.critical;
     if (alertType === 'Warning') return styles.warning;
-    return styles.info;
+    return '';
+  }
+
+  private _typeIcon(alertType: string): string {
+    if (alertType === 'Critical') return 'ErrorBadge';
+    if (alertType === 'Warning') return 'Warning';
+    return 'Info';
   }
 
   public render(): React.ReactElement<IImportantAlertsProps> {
     const { alerts, loading, error } = this.state;
 
     if (loading) {
-      return <div className={styles.importantAlerts}>Loading alerts...</div>;
+      return <div className={styles.state}>Loading alerts...</div>;
     }
 
     if (error) {
-      return <div className={styles.importantAlerts}>Error loading alerts: {error}</div>;
+      return <div className={styles.state}>Error loading alerts: {error}</div>;
     }
 
     if (alerts.length === 0) {
-      return <div className={styles.importantAlerts}>No active alerts.</div>;
+      return <div className={styles.state}>No active alerts.</div>;
     }
 
     return (
@@ -91,11 +98,14 @@ export default class ImportantAlerts extends React.Component<IImportantAlertsPro
         <div className={styles.alertList}>
           {alerts.map((alert) => (
             <div className={`${styles.alertCard} ${this._typeClass(alert.AlertType)}`} key={alert.Id}>
-              <div className={styles.alertHeader}>
-                <span className={styles.alertTypeBadge}>{alert.AlertType}</span>
-                <span className={styles.alertTitle}>{alert.Title}</span>
+              <Icon iconName={this._typeIcon(alert.AlertType)} className={styles.alertIcon} />
+              <div className={styles.alertBody}>
+                <div className={styles.alertHeader}>
+                  <span className={styles.alertTypeBadge}>{alert.AlertType}</span>
+                  <span className={styles.alertTitle}>{alert.Title}</span>
+                </div>
+                <p className={styles.alertDescription}>{alert.Description}</p>
               </div>
-              <p className={styles.alertDescription}>{alert.Description}</p>
             </div>
           ))}
         </div>
