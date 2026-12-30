@@ -80,8 +80,8 @@ export default class SiteAccessAuditor extends React.Component<ISiteAccessAudito
   }
 
   public componentDidMount(): void {
-    this._loadAccess();
-    this._loadUniquePermissionLists();
+    void this._loadAccess();
+    void this._loadUniquePermissionLists();
   }
 
   private _buildRowsFromAssignments = async (

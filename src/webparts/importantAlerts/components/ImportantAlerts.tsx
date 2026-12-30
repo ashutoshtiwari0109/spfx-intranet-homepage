@@ -32,13 +32,13 @@ export default class ImportantAlerts extends React.Component<IImportantAlertsPro
   }
 
   public componentDidMount(): void {
-    this._loadAlerts();
+    void this._loadAlerts();
   }
 
   public componentDidUpdate(prevProps: IImportantAlertsProps): void {
     if (prevProps.listName !== this.props.listName) {
       this.setState({ loading: true, error: '' });
-      this._loadAlerts();
+      void this._loadAlerts();
     }
   }
 

@@ -31,13 +31,13 @@ export default class QucickAccess extends React.Component<IQucickAccessProps, IQ
   }
 
   public componentDidMount(): void {
-    this._loadTiles();
+    void this._loadTiles();
   }
 
   public componentDidUpdate(prevProps: IQucickAccessProps): void {
     if (prevProps.listName !== this.props.listName) {
       this.setState({ loading: true, error: '' });
-      this._loadTiles();
+      void this._loadTiles();
     }
   }
 

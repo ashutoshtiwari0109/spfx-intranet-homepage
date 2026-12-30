@@ -30,13 +30,13 @@ export default class MyTasks extends React.Component<IMyTasksProps, IMyTasksStat
   }
 
   public componentDidMount(): void {
-    this._loadTasks();
+    void this._loadTasks();
   }
 
   public componentDidUpdate(prevProps: IMyTasksProps): void {
     if (prevProps.listName !== this.props.listName) {
       this.setState({ loading: true, error: '' });
-        this._loadTasks();
+        void this._loadTasks();
     }
   }
 
