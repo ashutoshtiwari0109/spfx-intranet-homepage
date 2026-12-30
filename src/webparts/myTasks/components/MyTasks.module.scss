@@ -1,12 +1,15 @@
+@use '../../../styles/theme' as *;
+
 .myTasks {
-  padding: 16px;
-  font-family: "Segoe UI", sans-serif;
+  @include card;
 }
 
 .title {
-  margin-bottom: 12px;
-  font-size: 18px;
-  font-weight: 600;
+  @include section-title;
+}
+
+.header {
+  @include card-header;
 }
 
 .taskList {
@@ -18,40 +21,69 @@
 .taskItem {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid #edebe9;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid $border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.checkCircle {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 50%;
+}
+
+.taskText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .taskName {
-  flex: 1;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: $text;
 }
 
 .dueDate {
-  font-size: 12px;
-  color: #605e5c;
-  margin-right: 12px;
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.overdue {
+  color: nth($danger, 1);
 }
 
 .priorityBadge {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
+  @include pill($success);
 }
 
 .high {
-  background: #fde7e9;
-  color: #a4262c;
+  @include pill($danger);
 }
 
 .medium {
-  background: #fff4ce;
-  color: #986f0b;
+  @include pill($warning);
 }
 
 .low {
-  background: #dff6dd;
-  color: #107c10;
+  @include pill($success);
+}
+
+.empty,
+.state {
+  @include state-message;
+}
+
+.empty {
+  box-shadow: none;
+  border: none;
+  padding: 8px 0;
 }

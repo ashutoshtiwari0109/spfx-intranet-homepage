@@ -1,0 +1,63 @@
+// Shared design tokens and mixins for the intranet homepage web parts.
+
+$font: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+
+$primary: #2563eb;
+$primary-soft: #eff4ff;
+$text: #1f2937;
+$text-muted: #6b7280;
+$border: #eef0f4;
+$surface: #ffffff;
+
+$radius-card: 14px;
+$radius-tile: 12px;
+$radius-pill: 999px;
+$shadow-card: 0 1px 3px rgba(16, 24, 40, 0.06), 0 4px 16px rgba(16, 24, 40, 0.04);
+$shadow-hover: 0 6px 20px rgba(16, 24, 40, 0.12);
+
+// Semantic palettes: [foreground, soft background]
+$danger: (#dc2626, #fef2f2);
+$warning: (#d97706, #fff7ed);
+$success: (#16a34a, #f0fdf4);
+$info: (#2563eb, #eff6ff);
+
+@mixin card {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-card;
+  box-shadow: $shadow-card;
+  padding: 18px 20px;
+  font-family: $font;
+  color: $text;
+  box-sizing: border-box;
+}
+
+@mixin section-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: $text;
+}
+
+@mixin card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+@mixin pill($palette) {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: $radius-pill;
+  color: nth($palette, 1);
+  background: nth($palette, 2);
+}
+
+@mixin state-message {
+  @include card;
+  color: $text-muted;
+  font-size: 13px;
+}

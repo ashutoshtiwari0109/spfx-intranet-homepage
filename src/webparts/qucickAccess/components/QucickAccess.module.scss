@@ -1,17 +1,20 @@
+@use '../../../styles/theme' as *;
+
 .qucickAccess {
-  padding: 16px;
-  font-family: "Segoe UI", sans-serif;
+  @include card;
 }
 
 .title {
-  margin-bottom: 12px;
-  font-size: 18px;
-  font-weight: 600;
+  @include section-title;
+}
+
+.header {
+  @include card-header;
 }
 
 .tileGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 12px;
 }
 
@@ -19,31 +22,61 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 16px 8px;
-  border: 1px solid #edebe9;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 12px 6px;
+  border-radius: $radius-tile;
   cursor: pointer;
-  transition: box-shadow 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s ease, transform 0.15s ease;
 
   &:hover {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    background: $primary-soft;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 }
 
+.tileIconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-tile;
+  background: $primary-soft;
+}
+
 .tileIcon {
-  font-size: 24px;
-  color: #0078d4;
-  margin-bottom: 8px;
+  font-size: 22px;
+  color: $primary;
+}
+
+// Rotate accent colors so tiles read as distinct, like the design mockup.
+.tile:nth-child(4n + 2) {
+  .tileIconWrap { background: nth($success, 2); }
+  .tileIcon { color: nth($success, 1); }
+}
+.tile:nth-child(4n + 3) {
+  .tileIconWrap { background: nth($warning, 2); }
+  .tileIcon { color: nth($warning, 1); }
+}
+.tile:nth-child(4n) {
+  .tileIconWrap { background: nth($danger, 2); }
+  .tileIcon { color: nth($danger, 1); }
 }
 
 .tileLabel {
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
   text-align: center;
-  color: #323130;
+  color: $text;
 }
 
-a.tile {
-  text-decoration: none;
-  color: inherit;
+.state {
+  @include state-message;
 }

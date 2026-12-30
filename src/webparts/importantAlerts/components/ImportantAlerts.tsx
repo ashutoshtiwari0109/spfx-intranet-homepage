@@ -1,5 +1,5 @@
 import * as React from 'react';
-import styles from './ImportantAlerts.module.scss' assert { type: 'css' };
+import styles from './ImportantAlerts.module.scss';
 import type { IImportantAlertsProps } from './IImportantAlertsProps';
 import { spfi, SPFx } from '@pnp/sp';
 import '@pnp/sp/webs';

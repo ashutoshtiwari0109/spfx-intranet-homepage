@@ -59,21 +59,25 @@ export default class QucickAccess extends React.Component<IQucickAccessProps, IQ
     const { tiles, loading, error } = this.state;
 
     if (loading) {
-      return <div className={styles.qucickAccess}>Loading tiles...</div>;
+      return <div className={styles.state}>Loading tiles...</div>;
     }
 
     if (error) {
-      return <div className={styles.qucickAccess}>Error loading tiles: {error}</div>;
+      return <div className={styles.state}>Error loading tiles: {error}</div>;
     }
 
     return (
       <section className={styles.qucickAccess}>
-        <h3 className={styles.title}>Quick Access</h3>
+        <div className={styles.header}>
+          <h3 className={styles.title}>Quick Access</h3>
+        </div>
         <div className={styles.tileGrid}>
           {tiles.map((tile) => {
             const content = (
               <>
-                <Icon iconName={tile.IconName} className={styles.tileIcon} />
+                <span className={styles.tileIconWrap}>
+                  <Icon iconName={tile.IconName} className={styles.tileIcon} />
+                </span>
                 <span className={styles.tileLabel}>{tile.Title}</span>
               </>
             );

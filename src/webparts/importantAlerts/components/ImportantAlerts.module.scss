@@ -1,74 +1,84 @@
+@use '../../../styles/theme' as *;
+
 .importantAlerts {
-  padding: 16px;
-  font-family: "Segoe UI", sans-serif;
+  @include card;
 }
 
 .title {
-  margin-bottom: 12px;
-  font-size: 18px;
-  font-weight: 600;
+  @include section-title;
+  margin-bottom: 14px;
 }
 
 .alertList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
 }
 
 .alertCard {
-  border-left: 4px solid #ccc;
-  background: #f9f9f9;
-  padding: 10px 14px;
-  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: $radius-tile;
+  background: nth($info, 2);
+  border-left: 4px solid nth($info, 1);
+}
+
+.alertIcon {
+  flex: none;
+  font-size: 16px;
+  margin-top: 2px;
+  color: nth($info, 1);
+}
+
+.alertBody {
+  min-width: 0;
 }
 
 .alertHeader {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 4px;
 }
 
 .alertTypeBadge {
-  font-size: 11px;
-  font-weight: 700;
+  @include pill($info);
   text-transform: uppercase;
-  padding: 2px 6px;
-  border-radius: 3px;
-  background: #eee;
+  letter-spacing: 0.03em;
+  font-size: 10px;
+  padding: 2px 8px;
 }
 
 .alertTitle {
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13px;
+  color: $text;
 }
 
 .alertDescription {
-  font-size: 13px;
-  color: #605e5c;
+  font-size: 12px;
+  line-height: 1.45;
+  color: $text-muted;
   margin: 0;
 }
 
-.info {
-  border-left-color: #0078d4;
-}
-.info .alertTypeBadge {
-  background: #deecf9;
-  color: #0078d4;
-}
-
 .warning {
-  border-left-color: #986f0b;
-}
-.warning .alertTypeBadge {
-  background: #fff4ce;
-  color: #986f0b;
+  background: nth($warning, 2);
+  border-left-color: nth($warning, 1);
+  .alertIcon { color: nth($warning, 1); }
+  .alertTypeBadge { @include pill($warning); text-transform: uppercase; font-size: 10px; padding: 2px 8px; }
 }
 
 .critical {
-  border-left-color: #a4262c;
+  background: nth($danger, 2);
+  border-left-color: nth($danger, 1);
+  .alertIcon { color: nth($danger, 1); }
+  .alertTypeBadge { @include pill($danger); text-transform: uppercase; font-size: 10px; padding: 2px 8px; }
 }
-.critical .alertTypeBadge {
-  background: #fde7e9;
-  color: #a4262c;
+
+.state {
+  @include state-message;
 }

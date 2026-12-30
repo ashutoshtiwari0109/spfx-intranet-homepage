@@ -60,34 +60,50 @@ export default class MyTasks extends React.Component<IMyTasksProps, IMyTasksStat
     return styles.low;
   }
 
+  private _dueText(dueDate: string): { text: string; overdue: boolean } {
+    if (!dueDate) return { text: 'No due date', overdue: false };
+    const startOfDay = (d: Date): number => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const days = Math.round((startOfDay(new Date(dueDate)) - startOfDay(new Date())) / 86400000);
+    if (days < 0) return { text: `Overdue by ${-days} day${days === -1 ? '' : 's'}`, overdue: true };
+    if (days === 0) return { text: 'Due today', overdue: false };
+    return { text: `Due in ${days} day${days === 1 ? '' : 's'}`, overdue: false };
+  }
+
   public render(): React.ReactElement<IMyTasksProps> {
     const { tasks, loading, error } = this.state;
-    console.log('Current listName prop:', this.props.listName);
 
     if (loading) {
-      return <div className={styles.myTasks}>Loading tasks...</div>;
+      return <div className={styles.state}>Loading tasks...</div>;
     }
 
     if (error) {
-      return <div className={styles.myTasks}>Error loading tasks: {error}</div>;
+      return <div className={styles.state}>Error loading tasks: {error}</div>;
     }
 
     return (
       <section className={styles.myTasks}>
-        <h3 className={styles.title}>My Tasks</h3>
-        <ul className={styles.taskList}>
-          {tasks.map((task) => (
-            <li key={task.Id} className={styles.taskItem}>
-              <span className={styles.taskName}>{task.Title}</span>
-              <span className={styles.dueDate}>
-                Due: {new Date(task.DueDate).toLocaleDateString()}
-              </span>
-              <span className={`${styles.priorityBadge} ${this._priorityClass(task.Priority)}`}>
-                {task.Priority}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.header}>
+          <h3 className={styles.title}>My Tasks</h3>
+        </div>
+        {tasks.length === 0 ? (
+          <div className={styles.empty}>No tasks to show.</div>
+        ) : (
+          <ul className={styles.taskList}>
+            {tasks.map((task) => {
+              const due = this._dueText(task.DueDate);
+              return (
+                <li key={task.Id} className={styles.taskItem}>
+                  <span className={styles.checkCircle} aria-hidden="true" />
+                  <span className={styles.taskText}>
+                    <span className={styles.taskName}>{task.Title}</span>
+                    <span className={`${styles.dueDate} ${due.overdue ? styles.overdue : ''}`}>{due.text}</span>
+                  </span>
+                  <span className={this._priorityClass(task.Priority)}>{task.Priority}</span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
     );
   }
