@@ -117,8 +117,9 @@ export default class MigrationReadinessChecker extends React.Component<IMigratio
     return (
       <>
         <p className={styles.summary}>
-          <strong>{filesScanned}</strong> files scanned in {scannedLibrary}, <strong>{issueCount}</strong> issues found
-          {results.length > 0 && <> in {results.length} files</>}
+          <strong>{filesScanned}</strong> {filesScanned === 1 ? 'file' : 'files'} scanned in {scannedLibrary},{' '}
+          <strong>{issueCount}</strong> {issueCount === 1 ? 'issue' : 'issues'} found
+          {results.length > 0 && <> in {results.length} {results.length === 1 ? 'file' : 'files'}</>}
         </p>
 
         {results.length === 0 ? (
@@ -141,8 +142,8 @@ export default class MigrationReadinessChecker extends React.Component<IMigratio
                   >
                     {index === 0 && (
                       <td rowSpan={file.issues.length} className={styles.fileCell}>
-                        <div className={styles.fileName}>{file.name}</div>
-                        <div className={styles.filePath}>{file.path}</div>
+                        <div className={styles.fileName} title={file.name}>{file.name}</div>
+                        <div className={styles.filePath} title={file.path}>{file.path}</div>
                       </td>
                     )}
                     <td>

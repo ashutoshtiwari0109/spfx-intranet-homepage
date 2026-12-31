@@ -109,6 +109,15 @@ $yellow: (#854d0e, #fef9c3);
 
 .fileCell {
   max-width: 320px;
+}
+
+// Clamp very long names/paths to two lines; the full text is in the title tooltip
+.fileName,
+.filePath {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   word-break: break-all;
 }
 
