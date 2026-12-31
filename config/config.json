@@ -33,6 +33,14 @@
           "manifest": "./src/webparts/siteAccessAuditor/SiteAccessAuditorWebPart.manifest.json"
         }
       ]
+    },
+    "migration-readiness-checker-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/migrationReadinessChecker/MigrationReadinessCheckerWebPart.js",
+          "manifest": "./src/webparts/migrationReadinessChecker/MigrationReadinessCheckerWebPart.manifest.json"
+        }
+      ]
     }
   },
   "externals": {},
@@ -40,6 +48,7 @@
     "QucickAccessWebPartStrings": "lib/webparts/qucickAccess/loc/{locale}.js",
     "MyTasksWebPartStrings": "lib/webparts/myTasks/loc/{locale}.js",
     "ImportantAlertsWebPartStrings": "lib/webparts/importantAlerts/loc/{locale}.js",
-    "SiteAccessAuditorWebPartStrings": "lib/webparts/siteAccessAuditor/loc/{locale}.js"
+    "SiteAccessAuditorWebPartStrings": "lib/webparts/siteAccessAuditor/loc/{locale}.js",
+    "MigrationReadinessCheckerWebPartStrings": "lib/webparts/migrationReadinessChecker/loc/{locale}.js"
   }
 }

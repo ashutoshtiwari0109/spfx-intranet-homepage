@@ -1,0 +1,151 @@
+@use '../../../styles/theme' as *;
+
+$yellow: (#854d0e, #fef9c3);
+
+.migrationReadinessChecker {
+  @include card;
+}
+
+.title {
+  @include section-title;
+  margin-bottom: 14px;
+}
+
+.searchRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  font-family: $font;
+  font-size: 13px;
+  color: $text;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  &:focus {
+    outline: 2px solid $primary;
+    outline-offset: 0;
+    border-color: transparent;
+  }
+}
+
+.button {
+  padding: 8px 20px;
+  font-family: $font;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: $primary;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #1d4ed8;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.summary {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: $text;
+}
+
+.state {
+  @include state-message;
+  box-shadow: none;
+}
+
+.error {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: nth($danger, 1);
+  background: nth($danger, 2);
+  border-radius: $radius-tile;
+}
+
+.success {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: nth($success, 1);
+  background: nth($success, 2);
+  border-radius: $radius-tile;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: $text-muted;
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 8px 10px;
+    vertical-align: top;
+  }
+}
+
+.firstIssueRow td {
+  border-top: 1px solid $border;
+}
+
+.fileCell {
+  max-width: 320px;
+  word-break: break-all;
+}
+
+.fileName {
+  font-weight: 600;
+  color: $text;
+}
+
+.filePath {
+  margin-top: 2px;
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: $radius-pill;
+}
+
+.blocker {
+  color: nth($danger, 1);
+  background: nth($danger, 2);
+}
+
+.warning {
+  color: nth($yellow, 1);
+  background: nth($yellow, 2);
+}
+
+.issueText {
+  color: $text;
+}
+
+.fixText {
+  color: $text-muted;
+}
