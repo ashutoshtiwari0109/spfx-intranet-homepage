@@ -20,3 +20,6 @@ solution/
 .yo-rc.json
 .heft/
 lib-commonjs/
+
+# Jest test and coverage output
+jest-output/
